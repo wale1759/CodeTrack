@@ -1,142 +1,249 @@
-const user = (ui, ux)=>{
-    return ui * ux
+const user =[
+{
+    id: 1,
+    name: "Olaitan Badmus",
+    role: "manager",
+    emailVerified: true,
+    accountStatus: "suspended"
+},
+{
+    id: 2,
+    name: "Chinedu Okafor",
+    role: "admin",
+    emailVerified: false,
+    accountStatus: "active"
+},
+{
+    id: 3,
+    name: "Aisha Bello",
+    role: "user",
+    emailVerified: true,
+    accountStatus: "inactive"
+},
+{
+    id: 4,
+    name: "Daniel Adeyemi",
+    role: "manager",
+    emailVerified: false,
+    accountStatus: "active"
+},
+{
+    id: 5,
+    name: "Fatima Yusuf",
+    role: "user",
+    emailVerified: false,
+
+    accountStatus: "suspended"
+},
+{
+    id: 6,
+    name: "Emeka Nwosu",
+    role: "admin",
+    emailVerified: true,
+    accountStatus: "inactive"
+},
+{
+    id: 7,
+    name: "Tolu Adebayo",
+    role: "user",
+    emailVerified: true,
+    accountStatus: "active"
+},
+{
+    id: 8,
+    name: "Samuel Eze",
+    role: "manager",
+    emailVerified: false,
+    accountStatus: "inactive"
+},
+{
+    id: 9,
+    name: "Zainab Ibrahim",
+    role: "admin",
+    emailVerified: true,
+    accountStatus: "active"
+},
+{
+    id: 10,
+    name: "Michael Johnson",
+    role: "user",
+    emailVerified: false,
+    accountStatus: "active"
+},
+{
+    id: 10,
+    name: "Mickl Obi",
+    role: "moderator",
+    emailVerified: false,
+    accountStatus: "active"
 }
 
-function user2(j, k){
-    return j * k
+]
+
+// function canAccessDashboard(user) {
+//   if (!user.emailVerified) {
+//     return false;
+//   }
+
+//   if (user.accountStatus !== "active") {
+//     return false;
+//   }
+
+//   return user.role === "admin" || user.role === "manager";
+// }
+
+// const canAccessResult = canAccessDashboard(currentUser)
+// canAccessDashboard === true ? console.log(`${currentUser.role} can access result`)
+//  : console.log(`${currentUser.role} cannot access result`)
+
+// const UserLogin = (user)=>{
+//     if (user.role === "user" &&
+//          user.accountStatus === "active"
+//         && user.emailVerified ===true){
+//             return `Dear ${user.name}, You're successfully
+//             logged in to our website`
+//         }else{
+//             return `Dear ${user.name}, You cannot login to our 
+//             website`
+//         }
+// }
+
+// const customer1 = UserLogin(currentUser)
+// console.log(customer1)
+
+
+
+// const userLogin = (user) => {
+//   if (
+//     user.role === "user" &&
+//     user.accountStatus === "active" &&
+//     user.emailVerified === true
+//   ) {
+//     return `Dear ${user.name}, you're successfully logged in to our website.`; 
+//   }
+
+//   return `Dear ${user.name}, you cannot log in to our website.`;
+// };
+
+// const cust1 = userLogin(currentUser)
+// console.log(cust1)
+
+///////////////////////////////////////
+let currentUser = user[2]
+// const Adminsection =(user)=>{
+//     if(!user.role === "user" && 
+//     !user.role === "moderator")
+//     return false;
+//     if(!user.accountStatus === "active"){
+//     return false;
+//     }
+
+//     return user.role === "manager" || user.role ==="admin"
+// }
+
+// const Administration1 = Adminsection(currentUser)
+// !Administration1 === false ? 
+
+// console.log(`${currentUser.name} You can access the backend of the webpage`) 
+// : console.log(`Unauhorized access`)
+
+//////////////////////////////////////////////////////
+
+// currentUser = user[9]
+// const userRole =(user)=>{
+//     if(!user.role === "user" || !user.accountStatus ==="active" || !user.emailVerified === true){
+//         return false
+//     }
+//     return true
+// }
+
+// const userOnly = userRole(currentUser)
+//  userOnly === true ? console.log(`Dear ${currentUser.name} Welcome to Walehub`): console.log(`Access denied`)
+
+currentUser = user[5]
+
+const admin = (user)=>{
+   if(user.role !== "admin" && user.role !== "manager"){
+    return false
+   }
+   return true
 }
 
-const HS = user(3, 9)
-console.log(HS)
+const adminaccess = admin(currentUser)
+adminaccess === true ? console.log(`Dear ${currentUser.name} You're logged in to the serverSide`)
+
+  : console.log( `This section is for admin staff only`)
+
+//   fetch("https://dummyjson.com/users")
+//   .then((response)=>response.json())
+//   .then((data)=>console.log(data))
+//   .then(error=>console.log(error))
+
+//   fetch("https://api.open-meteo.com/v1/forecast?latitude=6.52&longitude=3.38&current=temperature_2m")
+//   .then((res)=>res.json())
+//   .then((data)=>console.log(data))
+//   .then((error)=>console.log(error))
+
+  //how to add, remove and delete items in an array
+
+  const newArr = user.push({
+      id: 10,
+    name: "Van Vicker",
+    role: "moderator",
+    emailVerified: false,
+    accountStatus: "active"
+
+  })
 
 
-const modulus1 = (m,d)=> {
-    return m % d;
-}
 
-const mduser1 = modulus1(10,4);
-console.log("modulus = ", mduser1);
+//  user.pop()
 
-//**************************************** */
+//unshift is used for adding new first value
+//shift is used for removing the first new value
 
-const elegibityAge= 18
-
-function checkElegibility(age){
-    if(age >= elegibityAge){
-        return "You are eligible to vote."
-    }else{
-        return "You are not eligible to vote.";
-    }
-}
-
-const voter1 = checkElegibility(10);
-console.log(voter1);
+user.unshift({
+    id: 10,
+    name: "Auto Fista",
+    role: "Manager",
+    emailVerified: false,
+    accountStatus: "active"
+})
 
 
 
-//*************************************************** */
+user.shift()
 
-function customerCare(ls, ly, lz="Thank you for shopping with us."){
-    return `Hello, your last purchase was ${ls} and your last visit was ${ly}.`
-    
-    
-    ;
-}
-
-const customer1 = customerCare("laptop", "01/09/2026");
-console.log(customer1);
-
-const customer2 = customerCare("phone", "03/09/2026");
-console.log(customer2);
-
-const consumer3 = customerCare(null,"04/09/2026");
-console.log(consumer3);
-
-
-// I need to activate js 
-
-
-function writewords(go, gw){
-    return "Welcome to the center MR/MISS " + go + " Your last loggin was " + gw 
-}
-
-const twogo = writewords("Wale", "April")
-console.log(twogo)
-
-const twogo2 = writewords("Emmanuel", "December")
-console.log(twogo2)
-
-function modulus(io, ip){
-    return io % ip
-}
-
-const firstnodule = modulus(20, 3)
-console.log(firstnodule)
-
-//************************************************
-// 
-
-function pensionAge(retirementAge){
-    switch (true) {
-        case (retirementAge > 90):
-            return "You are too old for pension";
-        case (retirementAge >= 60):
-            return "You are eligible for pension";
-        case (retirementAge < 60):
-            return "You are not eligible for pension";
-        default:
-            return "Invalid retirement age";
-    }
-}
-
-const worker1 = pensionAge(50)
-console.log(worker1)
-
-function carMilage(milage){
-    switch (true) {
-        case (milage > 0 && milage <=500):
-            return "Your car is new"
-            case (milage > 500 && milage <2000):
-                return "Your car is fairly used"
-                case (milage >=2000):
-                    return "You car is too old and you need to replace some componets immediately"
-    
-        default:
-            return "Invalid input"
-    }
-}
-
-const toyotaVenza = carMilage("ui")
-console.log(toyotaVenza)
-
-
-function ecomm(cart){
-    switch (cart) {
-        case 1: return "Phone section"
+if (!currentUser.emailVerified) {
+  console.log("Verify Your email");
+} else if (currentUser.accountStatus !== "active") {
+  console.log("Account cannot access this dashboard");
+}else{
+    switch (currentUser.role) {
+        case "admin":
+            console.log("You are currently logged in as Admin")
             
-            case 2 : return "Ipad section"
+            break;
+
+             case "manager":
+            console.log("You are currently logged in as manager")
             
-            case 3 : return "computer section"
+            break;
+
+             case "user":
+            console.log("You're currently logged in as user")
+            
+            break;
+
+             case "moderator":
+            console.log("You are currently logged in as moderator")
+            
+            break;
     
         default:
-           return "Please select an item"
+            console.log("You are not an elegible user")
+            break;
     }
 }
-
-const fayosemk = ecomm(6)
-console.log(fayosemk)
-
-
-
-
-const paytool = ()=>{
-    return a % b
-}
-
-const payOone = paytool(30, 7)
-console.log(payOone)
-
-
-
-
+console.log(currentUser)
 
